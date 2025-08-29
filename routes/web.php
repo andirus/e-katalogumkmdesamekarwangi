@@ -63,3 +63,8 @@ Route::middleware(['auth', 'user-access:admin'])->group(function () {
     Route::get('/admin/order/{id}', [AdminOrderController::class, 'show'])->name('order.show');
     Route::put('/admin/order/{order}', [AdminOrderController::class, 'update'])->name('order.update');
 });
+
+Route::prefix('admin')->group(function () {
+    Route::get('/customers', [App\Http\Controllers\Admin\CustomerController::class, 'index'])
+        ->name('admin.customers.index');
+});
